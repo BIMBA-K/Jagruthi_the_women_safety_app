@@ -1,0 +1,2542 @@
+/* =======================================================
+   JAGRUTHI — Mobile-First Natural App Login & Auth
+   Matches Jagruthi Role-Based Onboarding UI Spec
+   ======================================================= */
+
+:root {
+    --font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    
+    /* Role Themes */
+    --color-women: #D81B60;
+    --bg-women: #FFF5F7;
+    --border-women: #FCE4EC;
+    --glow-women: rgba(216, 27, 96, 0.2);
+
+    --color-emergency: #1565C0;
+    --bg-emergency: #F0F7FF;
+    --border-emergency: #E1F0FE;
+    --glow-emergency: rgba(21, 101, 192, 0.2);
+
+    --color-police: #2E7D32;
+    --bg-police: #F1F9F3;
+    --border-police: #E2F2E5;
+    --glow-police: rgba(46, 125, 50, 0.2);
+
+    --color-admin: #E65100;
+    --bg-admin: #FFF9F2;
+    --border-admin: #FFEEDB;
+    --glow-admin: rgba(230, 81, 0, 0.2);
+
+    --color-patrol: #6A1B9A;
+    --bg-patrol: #FAF5FF;
+    --border-patrol: #F3E8FF;
+    --glow-patrol: rgba(106, 27, 154, 0.2);
+
+    /* Dynamic Variables (Default to Women) */
+    --role-color: var(--color-women);
+    --role-bg: var(--bg-women);
+    --role-border: var(--border-women);
+    --role-glow: var(--glow-women);
+
+    /* Neutrals */
+    --text-dark: #1E293B;
+    --text-muted: #64748B;
+    --text-light: #94A3B8;
+    --border-light: #E2E8F0;
+    --input-bg: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scrollbar-width: none !important; /* Firefox */
+    -ms-overflow-style: none !important; /* IE and Edge */
+}
+
+*::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    background: transparent !important;
+}
+
+html {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+html::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+body {
+    font-family: var(--font-family);
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: #FAFAFA;
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+body::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+/* =======================================================
+   APP CONTAINER (Clean Web Layout — No Phone Frame/Cover)
+   ======================================================= */
+.login-container {
+    width: 100%;
+    max-width: 440px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: #FFFFFF;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+.login-container::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+/* Screen Views */
+.screen-view {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 20px 24px;
+    position: relative;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+.screen-view::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+.screen-view.hidden {
+    display: none !important;
+}
+
+/* =======================================================
+   USER ONBOARDING CAROUSEL SCREEN (Women Safety App Onboarding)
+   ======================================================= */
+#userOnboardingScreen {
+    padding: 0 !important;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: #fff6f9;
+}
+
+#userOnboardingScreen.hidden {
+    display: none !important;
+}
+
+.btn-gradient {
+    background: linear-gradient(135deg, #c71261 0%, #aa0d50 50%, #870b3e 100%);
+    box-shadow: 0 10px 24px -4px rgba(199, 18, 97, 0.45);
+}
+.btn-gradient:hover {
+    background: linear-gradient(135deg, #d8196c 0%, #ba105a 50%, #960d47 100%);
+    box-shadow: 0 12px 28px -2px rgba(199, 18, 97, 0.55);
+}
+.btn-gradient:active {
+    transform: scale(0.98);
+}
+
+/* =======================================================
+   PARENT / EMERGENCY ONBOARDING SCREEN
+   ======================================================= */
+:root {
+    --primary-magenta: #70113f;
+    --deep-berry: #410a28;
+    --accent-pink: #ed2878;
+    --text-muted: #82576e;
+}
+
+#parentOnboardingScreen {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: #fbf1f5;
+    padding: 0 !important;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+#parentOnboardingScreen.hidden {
+    display: none !important;
+}
+
+/* Full screen native app UI container (no card mockup, no top curves) */
+.dashboard-app {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: 100%;
+    background-color: #fbf1f5;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Gradient overlay for background blend */
+.top-blend-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 260px;
+    background: linear-gradient(180deg, #fbf1f5 55%, rgba(251, 241, 245, 0.88) 78%, rgba(251, 241, 245, 0) 100%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Brand identity header overlay */
+.dashboard-header {
+    position: absolute;
+    top: calc(24px + env(safe-area-inset-top, 0px));
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    pointer-events: none;
+}
+
+.brand-icon {
+    width: 100px;
+    height: auto;
+    margin-bottom: -3px;
+}
+
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--primary-magenta);
+    letter-spacing: -0.6px;
+    line-height: 1;
+}
+
+.brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--deep-berry);
+    margin-top: 5px;
+}
+
+.brand-tagline {
+    font-size: 8.5px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    margin-top: 8px;
+    text-transform: uppercase;
+}
+
+/* Full-span illustration layer positioned to display parent and child correctly */
+.illustration-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    bottom: 180px;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.illustration-layer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left bottom; /* Pin to the base to showcase uncropped figures and overlays */
+    display: block;
+}
+
+/* Interactive bottom panel */
+.bottom-wrapper {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+}
+
+.curved-wave-shape {
+    width: 100%;
+    height: 32px;
+    margin-bottom: -1px;
+    display: block;
+}
+
+.bottom-content-panel {
+    background: #ffffff;
+    padding: 0 20px calc(22px + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.feature-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 6px 4px 18px;
+    text-align: center;
+}
+
+.feature-card {
+    background: transparent;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    outline: none;
+    transition: transform 0.15s ease;
+}
+
+.feature-card:active {
+    transform: scale(0.95);
+}
+
+.icon-wrapper {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #fde6ef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-pink);
+}
+
+.feature-card span {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--deep-berry);
+    line-height: 1.2;
+}
+
+.actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-primary {
+    width: 100%;
+    height: 50px;
+    border-radius: 25px;
+    background: linear-gradient(90deg, #ea2a76 0%, #90114f 100%);
+    border: none;
+    color: #fff;
+    font-size: 15.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(189, 21, 95, 0.32);
+    transition: transform 0.15s ease;
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-signin {
+    background: transparent;
+    border: none;
+    color: var(--deep-berry);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 4px 10px;
+}
+
+/* Backward-compatibility aliases */
+.parent-top-blend-gradient { position: absolute; top: 0; left: 0; width: 100%; height: 250px; background: linear-gradient(180deg, #fbf1f5 60%, rgba(251, 241, 245, 0.88) 80%, rgba(251, 241, 245, 0) 100%); z-index: 2; pointer-events: none; }
+.parent-dashboard-header { position: absolute; top: 26px; left: 0; width: 100%; z-index: 10; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.parent-brand-icon { width: 110px; height: auto; margin-bottom: -4px; }
+.parent-brand-name { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 800; color: #70113f; letter-spacing: -0.6px; line-height: 1; }
+.parent-brand-title { font-size: 15px; font-weight: 700; color: #410a28; margin-top: 5px; }
+.parent-brand-tagline { font-size: 8.5px; font-weight: 800; letter-spacing: 2px; color: #82576e; margin-top: 8px; text-transform: uppercase; }
+.parent-illustration-layer { position: absolute; top: 0; left: 0; width: 100%; height: 590px; z-index: 1; overflow: hidden; }
+.parent-illustration-layer img { width: 100%; height: 100%; object-fit: cover; object-position: left bottom; display: block; }
+.parent-bottom-wrapper { position: absolute; bottom: 0; left: 0; width: 100%; z-index: 15; display: flex; flex-direction: column; }
+.parent-curved-wave-shape { width: 100%; height: 32px; margin-bottom: -1px; display: block; }
+.parent-bottom-content-panel { background: #ffffff; padding: 0 20px 22px; display: flex; flex-direction: column; align-items: center; }
+.parent-feature-grid { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); padding: 6px 4px 18px; text-align: center; }
+.parent-feature-card { background: transparent; border: none; display: flex; flex-direction: column; align-items: center; gap: 7px; cursor: pointer; outline: none; transition: transform 0.15s ease; }
+.parent-icon-wrapper { width: 42px; height: 42px; border-radius: 50%; background: #fde6ef; display: flex; align-items: center; justify-content: center; color: #ed2878; }
+.btn-parent-primary { width: 100%; height: 50px; border-radius: 25px; background: linear-gradient(90deg, #ea2a76 0%, #90114f 100%); border: none; color: #fff; font-size: 15.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; box-shadow: 0 8px 22px rgba(189, 21, 95, 0.32); }
+
+/* =======================================================
+   PATROL WELCOME ONBOARDING SCREEN
+   ======================================================= */
+#patrolOnboardingScreen {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: #fff4f7;
+    padding: 0 !important;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+#patrolOnboardingScreen.hidden {
+    display: none !important;
+}
+
+#patrolOnboardingScreen .dashboard-app {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: #fff4f7;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Gradient overlay for background blend and crystal-clear text readability */
+#patrolOnboardingScreen .top-blend-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 220px;
+    background: linear-gradient(180deg, #fff4f7 50%, rgba(255, 244, 247, 0.88) 75%, transparent 100%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Continuous Illustration Layer - positioned so officer sits comfortably below header */
+#patrolOnboardingScreen .illustration-layer {
+    position: absolute;
+    top: clamp(35px, 6vh, 65px);
+    left: 0;
+    width: 100%;
+    height: 75%;
+    z-index: 1;
+    overflow: hidden;
+}
+
+#patrolOnboardingScreen .illustration-layer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+/* Header & Branding */
+#patrolOnboardingScreen .dashboard-header {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    padding-top: clamp(16px, 3vh, 26px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    pointer-events: none;
+}
+
+#patrolOnboardingScreen .brand-icon {
+    width: clamp(58px, 8.5vw, 70px);
+    height: auto;
+    margin-bottom: 0px;
+}
+
+#patrolOnboardingScreen .brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 36px);
+    font-weight: 800;
+    color: var(--primary-magenta, #700f40);
+    letter-spacing: -0.6px;
+    line-height: 1.05;
+}
+
+#patrolOnboardingScreen .brand-tagline {
+    font-size: clamp(8px, 1.1vw, 9.5px);
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--text-muted, #82566f);
+    margin-top: 5px;
+    text-transform: uppercase;
+}
+
+/* Bottom Panel Container */
+#patrolOnboardingScreen .bottom-wrapper {
+    position: relative;
+    z-index: 15;
+    width: 100%;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Multi-layered Wave Curve */
+#patrolOnboardingScreen .curved-wave-shape {
+    width: 100%;
+    height: clamp(55px, 8vh, 85px);
+    margin-bottom: -1px;
+    display: block;
+    pointer-events: none;
+}
+
+#patrolOnboardingScreen .bottom-content-panel {
+    background: #ffffff;
+    padding: 0 clamp(16px, 5vw, 32px) clamp(24px, 4vh, 38px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Smooth Text Slider */
+#patrolOnboardingScreen .slider-viewport {
+    width: 100%;
+    max-width: 480px;
+    overflow: hidden;
+    position: relative;
+}
+
+#patrolOnboardingScreen .slider-track {
+    display: flex;
+    width: 100%;
+    transition: transform 0.65s cubic-bezier(0.25, 1, 0.5, 1);
+    will-change: transform;
+}
+
+#patrolOnboardingScreen .text-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 8px;
+    user-select: none;
+}
+
+#patrolOnboardingScreen .slide-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 3.8vw, 34px);
+    font-weight: 800;
+    color: #700f40;
+    line-height: 1.15;
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#patrolOnboardingScreen .slide-description {
+    font-size: clamp(13px, 1.8vw, 15px);
+    line-height: 1.45;
+    color: #635760;
+    max-width: 320px;
+    margin-top: 6px;
+    font-weight: 500;
+    min-height: 40px;
+}
+
+/* Pagination Dots */
+#patrolOnboardingScreen .pagination-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: clamp(14px, 2.2vh, 22px) 0 clamp(16px, 2.5vh, 26px);
+}
+
+#patrolOnboardingScreen .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #f7d7e4;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+#patrolOnboardingScreen .dot.active {
+    width: 20px;
+    height: 7px;
+    border-radius: 4px;
+    background-color: #ba135d;
+}
+
+/* Action Button */
+#patrolOnboardingScreen .actions {
+    width: 100%;
+    max-width: 440px;
+}
+
+#patrolOnboardingScreen .btn-primary {
+    width: 100%;
+    height: clamp(48px, 6vh, 56px);
+    border-radius: 30px;
+    background: linear-gradient(90deg, #ea2a76 0%, #90114f 100%);
+    border: none;
+    color: #fff;
+    font-size: clamp(15px, 2vw, 17px);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(189, 21, 95, 0.35);
+    transition: opacity 0.2s ease, transform 0.1s ease;
+}
+
+#patrolOnboardingScreen .btn-primary:active {
+    transform: scale(0.98);
+    opacity: 0.92;
+}
+
+/* =======================================================
+   SCREEN 1.8: POLICE PORTAL WELCOME ONBOARDING
+   ======================================================= */
+.login-container:has(#policeOnboardingScreen:not(.hidden)) {
+    max-width: 100vw !important;
+    width: 100vw !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fdf5f8 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow-x: hidden !important;
+}
+
+body:has(#policeOnboardingScreen:not(.hidden)) {
+    background-color: #fdf5f8 !important;
+    display: block !important;
+    width: 100vw !important;
+    min-height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden !important;
+}
+
+#policeOnboardingScreen {
+    position: relative;
+    width: 100vw;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: #fdf5f8;
+    padding: 0 !important;
+    overflow-x: hidden;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    --primary-magenta: #7c0e44;
+    --deep-navy: #151022;
+    --text-dark: #2b252c;
+    --text-muted: #6f626c;
+    --badge-pink: #fce7ef;
+    --border-light: #eddde5;
+}
+
+#policeOnboardingScreen.hidden {
+    display: none !important;
+}
+
+#policeOnboardingScreen .page-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    background: #fdf5f8;
+}
+
+/* Desktop Top Navigation Bar */
+#policeOnboardingScreen .nav-header {
+    width: 100%;
+    padding: clamp(20px, 3.5vh, 34px) clamp(28px, 5.5vw, 76px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 25;
+}
+
+#policeOnboardingScreen .brand-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+#policeOnboardingScreen .btn-back-portal {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1.5px solid #ebd3df;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-magenta);
+    box-shadow: 0 3px 10px rgba(124, 14, 68, 0.08);
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#policeOnboardingScreen .btn-back-portal:hover {
+    background: #faeaf1;
+    transform: translateX(-2px);
+    border-color: var(--primary-magenta);
+}
+
+#policeOnboardingScreen .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#policeOnboardingScreen .brand-icon {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 8px rgba(124, 14, 68, 0.12));
+}
+
+#policeOnboardingScreen .brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+#policeOnboardingScreen .brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--primary-magenta);
+    line-height: 1;
+}
+
+#policeOnboardingScreen .brand-tagline {
+    font-size: 7.5px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    margin-top: 5px;
+    text-transform: uppercase;
+}
+
+#policeOnboardingScreen .btn-help {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 20px;
+    background: transparent;
+    border: 1.5px solid #1a1622;
+    border-radius: 20px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #1a1622;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#policeOnboardingScreen .btn-help:hover {
+    background: #faeaf1;
+    border-color: var(--primary-magenta);
+    color: var(--primary-magenta);
+}
+
+/* Desktop Main Hero Area (Side-by-Side Split) */
+#policeOnboardingScreen .hero-container {
+    flex: 1;
+    width: 100%;
+    padding: 0 clamp(28px, 5.5vw, 76px) clamp(24px, 4vh, 48px);
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+}
+
+#policeOnboardingScreen .content-area {
+    width: 100%;
+    max-width: 580px;
+    z-index: 15;
+    position: relative;
+}
+
+/* Portal Badge */
+#policeOnboardingScreen .portal-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 14px;
+    background: var(--badge-pink);
+    border-radius: 16px;
+    color: var(--primary-magenta);
+    font-size: 12.5px;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+#policeOnboardingScreen .portal-badge svg {
+    width: 13px;
+    height: 13px;
+}
+
+/* Main Heading */
+#policeOnboardingScreen h1 {
+    font-size: clamp(34px, 4.2vw, 56px);
+    font-weight: 850;
+    line-height: 1.15;
+    color: var(--deep-navy);
+    letter-spacing: -1.2px;
+    margin-bottom: 18px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+#policeOnboardingScreen h1 span {
+    color: var(--primary-magenta);
+}
+
+#policeOnboardingScreen .description {
+    font-size: clamp(14px, 1.25vw, 16.5px);
+    line-height: 1.55;
+    color: var(--text-muted);
+    max-width: 500px;
+    margin-bottom: 34px;
+    font-weight: 500;
+}
+
+/* Action Buttons */
+#policeOnboardingScreen .btn-group {
+    display: flex;
+    gap: 16px;
+    margin-bottom: clamp(36px, 6vh, 56px);
+}
+
+#policeOnboardingScreen .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 28px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#policeOnboardingScreen .btn-get-started {
+    background: linear-gradient(90deg, #ea2a76 0%, #90114f 100%);
+    color: #fff;
+    border: none;
+    box-shadow: 0 8px 22px rgba(189, 21, 95, 0.32);
+}
+
+#policeOnboardingScreen .btn-get-started:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(189, 21, 95, 0.42);
+}
+
+#policeOnboardingScreen .btn-sign-in {
+    background: #ffffff;
+    color: var(--deep-navy);
+    border: 1.5px solid #1a1622;
+}
+
+#policeOnboardingScreen .btn-sign-in:hover {
+    background: #fdf2f6;
+    transform: translateY(-2px);
+    border-color: var(--primary-magenta);
+    color: var(--primary-magenta);
+}
+
+/* Bottom Feature Highlights */
+#policeOnboardingScreen .feature-points {
+    display: flex;
+    align-items: center;
+    max-width: 480px;
+    border-top: 1px solid var(--border-light);
+    padding-top: 26px;
+}
+
+#policeOnboardingScreen .feature-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+}
+
+#policeOnboardingScreen .icon-box {
+    width: 44px;
+    height: 44px;
+    background: var(--badge-pink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-magenta);
+    margin-bottom: 8px;
+    transition: transform 0.2s ease;
+}
+
+#policeOnboardingScreen .feature-item:hover .icon-box {
+    transform: scale(1.08);
+}
+
+#policeOnboardingScreen .feature-text {
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--text-dark);
+}
+
+#policeOnboardingScreen .divider {
+    height: 38px;
+    width: 1px;
+    background-color: var(--border-light);
+}
+
+/* Desktop Edge-Faded Illustration Stage (Right-side Hero) */
+#policeOnboardingScreen .image-area {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 58vw;
+    max-width: 1100px;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+    overflow: hidden;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+
+    /* Smooth edge fade on left & bottom to blend seamlessly without overlapping left text */
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 26%),
+                        linear-gradient(to bottom, black 85%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent 0%, black 26%),
+                linear-gradient(to bottom, black 85%, transparent 100%);
+    mask-composite: intersect;
+}
+
+#policeOnboardingScreen .image-area img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right 62%;
+    display: block;
+}
+
+/* Desktop-Mode Responsiveness: Preserves Desktop Side-by-Side Presentation */
+@media (max-width: 1100px) {
+    #policeOnboardingScreen .hero-container {
+        padding: 0 clamp(20px, 4vw, 44px) clamp(20px, 3vh, 36px);
+    }
+    #policeOnboardingScreen .content-area {
+        max-width: 480px;
+    }
+    #policeOnboardingScreen .image-area {
+        width: 52vw;
+    }
+    #policeOnboardingScreen h1 {
+        font-size: 38px;
+    }
+}
+
+@media (max-width: 820px) {
+    #policeOnboardingScreen {
+        overflow-x: auto;
+    }
+    #policeOnboardingScreen .page-wrapper {
+        min-width: 760px; /* Strictly keeps desktop mode without crushing or stacking */
+    }
+}
+
+/* =======================================================
+/* =======================================================
+   SCREEN 1: CHOOSE YOUR ROLE (Luxury Brand Redesign)
+   ======================================================= */
+#roleSelectScreen {
+    padding: 0 !important;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Branding Header (Logo and Name Only) */
+.role-brand-header {
+    width: 100%;
+    padding: clamp(22px, 3.8vh, 32px) 20px 8px 20px;
+    padding-top: max(22px, env(safe-area-inset-top, 22px));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(180deg, #fdf2f7 0%, #ffffff 100%);
+    position: relative;
+    overflow: visible;
+}
+
+.role-brand-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    z-index: 2;
+}
+
+.brand-logo-glow {
+    width: clamp(60px, 8.5vh, 68px);
+    height: clamp(60px, 8.5vh, 68px);
+    border-radius: 50%;
+    background: #fde8f1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+    box-shadow: 0 6px 18px rgba(184, 23, 93, 0.15);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    flex-shrink: 0;
+}
+
+.brand-logo-glow:hover {
+    transform: scale(1.08) rotate(-3deg);
+}
+
+.role-brand-logo {
+    width: clamp(42px, 6vh, 48px);
+    height: clamp(42px, 6vh, 48px);
+    object-fit: contain;
+    display: block;
+}
+
+.role-brand-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(26px, 3.8vh, 30px);
+    font-weight: 800;
+    color: #480a29;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    margin: 0;
+}
+
+.role-brand-tagline {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 8.5px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #64153e;
+    margin-top: 4px;
+    text-transform: uppercase;
+}
+
+/* Main Body Content */
+.role-body-content {
+    flex: 1;
+    width: 100%;
+    padding: clamp(6px, 1.5vh, 12px) 18px clamp(14px, 2.5vh, 20px) 18px;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    position: relative;
+    z-index: 12;
+}
+
+/* Role Heading & Subheading */
+.role-selector-header {
+    text-align: center;
+    margin-bottom: clamp(8px, 1.6vh, 14px);
+}
+
+.role-heading {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(22px, 3.4vh, 25px);
+    font-weight: 800;
+    color: #270f24;
+    line-height: 1.18;
+    margin: 0 0 3px 0;
+    letter-spacing: -0.4px;
+}
+
+.role-heading .highlight {
+    color: #8c1145;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 800;
+}
+
+.role-subheading {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #6e5565;
+    margin: 0;
+}
+
+/* 2x2 Grid of Cards */
+.role-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(8px, 1.4vh, 11px);
+    margin-bottom: clamp(10px, 1.8vh, 16px);
+    width: 100%;
+}
+
+.role-grid-card {
+    background: #ffffff;
+    border: 1.5px solid #f2dfe8;
+    border-radius: 18px;
+    padding: clamp(10px, 1.8vh, 14px) 8px clamp(10px, 1.6vh, 12px) 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 3px 12px rgba(78, 16, 44, 0.04);
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+.role-grid-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(184, 23, 93, 0.08);
+    border-color: #e5b0c7;
+}
+
+.role-grid-card:active {
+    transform: scale(0.96);
+}
+
+.role-grid-card.active {
+    background: #fff4f8;
+    border: 2px solid #b8175d;
+    box-shadow: 0 8px 24px rgba(184, 23, 93, 0.14);
+}
+
+/* Checkmark badge in top-right corner of active card */
+.card-check-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #b8175d;
+    color: #ffffff;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(184, 23, 93, 0.32);
+    animation: checkPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.role-grid-card.active .card-check-badge {
+    display: flex;
+}
+
+@keyframes checkPop {
+    0% { transform: scale(0.3); opacity: 0; }
+    80% { transform: scale(1.15); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Avatar Circle */
+.card-avatar-circle {
+    width: clamp(52px, 7vh, 60px);
+    height: clamp(52px, 7vh, 60px);
+    border-radius: 50%;
+    background: #fde8f1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 7px;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, box-shadow 0.2s ease;
+    flex-shrink: 0;
+}
+
+.role-grid-card.active .card-avatar-circle {
+    background: #fcd5e5;
+    transform: scale(1.05);
+    box-shadow: 0 4px 14px rgba(184, 23, 93, 0.18);
+}
+
+.card-avatar-circle svg {
+    width: clamp(38px, 5.2vh, 46px);
+    height: clamp(38px, 5.2vh, 46px);
+    display: block;
+}
+
+/* Patrol Card Specific (5th card spanning 2 columns) */
+.role-grid-card-patrol.col-span-2 {
+    grid-column: span 2;
+    padding: 10px 14px;
+}
+
+.patrol-card-inner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.role-grid-card-patrol .card-avatar-circle {
+    margin-bottom: 0;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+}
+
+.role-grid-card-patrol .card-avatar-circle svg {
+    width: 32px;
+    height: 32px;
+}
+
+.patrol-info {
+    text-align: left;
+    flex: 1;
+}
+
+.patrol-info .card-title {
+    margin-bottom: 1px;
+}
+
+.patrol-info .card-desc {
+    text-align: left;
+    padding: 0;
+}
+
+/* Action Area */
+.role-action-area {
+    margin-top: auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.btn-role-continue {
+    width: 100%;
+    height: clamp(44px, 5.8vh, 50px);
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #ed1c76 0%, #9c0e53 100%);
+    color: #ffffff;
+    font-size: 15.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(189, 21, 95, 0.34);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-role-continue:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(189, 21, 95, 0.44);
+    opacity: 0.96;
+}
+
+.btn-role-continue:active {
+    transform: scale(0.98);
+}
+
+.role-footer-hint {
+    font-size: 11.5px;
+    color: #8b7484;
+    text-align: center;
+    margin-top: clamp(8px, 1.4vh, 12px);
+    font-weight: 500;
+}
+
+/* =======================================================
+   SCREEN 2: AUTH SCREEN (LOGIN & REGISTER)
+   ======================================================= */
+/* Dynamic Themes */
+.theme-women {
+    --role-color: var(--color-women);
+    --role-bg: var(--bg-women);
+    --role-border: var(--border-women);
+    --role-glow: var(--glow-women);
+}
+
+.theme-emergency {
+    --role-color: var(--color-emergency);
+    --role-bg: var(--bg-emergency);
+    --role-border: var(--border-emergency);
+    --role-glow: var(--glow-emergency);
+}
+
+.theme-police {
+    --role-color: var(--color-police);
+    --role-bg: var(--bg-police);
+    --role-border: var(--border-police);
+    --role-glow: var(--glow-police);
+}
+
+.theme-admin {
+    --role-color: var(--color-admin);
+    --role-bg: var(--bg-admin);
+    --role-border: var(--border-admin);
+    --role-glow: var(--glow-admin);
+}
+
+.theme-patrol {
+    --role-color: var(--color-patrol);
+    --role-bg: var(--bg-patrol);
+    --role-border: var(--border-patrol);
+    --role-glow: var(--glow-patrol);
+}
+
+/* =======================================================
+   SCREEN 2: AUTHENTICATION SCREEN (LOGIN & REGISTRATION)
+   Matches Exact Jagruthi Mobile Spec in media_1793595480599_1b47e0aa.jpg
+   ======================================================= */
+#authScreen {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: #fff5f8;
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* 1. Top Navigation & Brand Header */
+.auth-brand-nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 35;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: clamp(14px, 2.2vh, 20px) 16px 8px 16px;
+    padding-top: max(14px, env(safe-area-inset-top, 14px));
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(255, 245, 248, 0.96) 0%, rgba(255, 245, 248, 0.85) 60%, rgba(255, 245, 248, 0) 100%);
+}
+
+#authScreen.theme-emergency .auth-brand-nav {
+    background: linear-gradient(180deg, rgba(253, 242, 247, 0.96) 0%, rgba(253, 242, 247, 0.85) 60%, rgba(253, 242, 247, 0) 100%);
+}
+
+.auth-brand-nav > * {
+    pointer-events: auto;
+}
+
+/* Floating Circular Back Button */
+.btn-back-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid rgba(226, 198, 212, 0.5);
+    color: #2b1129;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(184, 23, 93, 0.08);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, box-shadow 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-back-circle:hover {
+    background: #fff0f5;
+    transform: translateX(-2px);
+    box-shadow: 0 6px 16px rgba(184, 23, 93, 0.14);
+}
+
+.btn-back-circle:active {
+    transform: scale(0.94);
+}
+
+/* Brand Center Header */
+.auth-brand-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-top: 1px;
+}
+
+.auth-brand-logo-wrap {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 2px 6px rgba(184, 23, 93, 0.15));
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.auth-brand-logo-wrap:hover {
+    transform: scale(1.08);
+}
+
+.auth-brand-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.auth-brand-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(23px, 3.4vh, 26px);
+    font-weight: 800;
+    color: #4a0a28;
+    line-height: 1.05;
+    letter-spacing: -0.3px;
+    margin: 0;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
+}
+
+.auth-brand-tagline {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 8.5px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #741743;
+    margin-top: 3px;
+    text-transform: uppercase;
+    line-height: 1.25;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
+}
+
+.nav-spacer {
+    width: 38px;
+    height: 38px;
+    visibility: hidden;
+}
+
+/* 2. Hero Illustration Layer: Reaches down behind the bottom-docked card sheet */
+.auth-hero-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 74vh;
+    height: 74dvh;
+    min-height: 480px;
+    max-height: 740px;
+    z-index: 1;
+    overflow: hidden;
+    background: #fff5f8;
+    pointer-events: none;
+}
+
+#authScreen.theme-emergency .auth-hero-layer {
+    background: #fdf2f7;
+}
+
+.auth-hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    display: block;
+}
+
+/* Parent Mode (theme-emergency): Framed so mother, daughter, faces, shoulders, and bodies are fully visible */
+#authScreen.theme-emergency .auth-hero-img {
+    object-fit: cover;
+    object-position: center 68%;
+}
+
+/* Police Mode (theme-police): Center the officer illustration so cap, face, uniform, and badge are centered in mobile frame */
+#authScreen.theme-police .auth-hero-img {
+    object-fit: cover;
+    object-position: 87% 20%;
+}
+
+/* =======================================================
+   3. BOTTOM CURVED FORM CARD SHEET (DOCKED AT BOTTOM)
+   ======================================================= */
+.auth-card-sheet {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* In Login Mode: Card sheet docks snugly at bottom with smooth entrance */
+#authScreen.mode-login .auth-card-sheet {
+    margin-top: auto;
+    animation: sheetSlideDown 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* In Registration Mode: Card sheet docks snugly at bottom, sliding smoothly up without leaving empty space */
+#authScreen.mode-register .auth-card-sheet {
+    margin-top: auto;
+    animation: sheetSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes sheetSlideUp {
+    0% {
+        transform: translateY(40px);
+        opacity: 0.88;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes sheetSlideDown {
+    0% {
+        transform: translateY(-24px);
+        opacity: 0.88;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Curved Wave Transition */
+.auth-sheet-wave {
+    width: 100%;
+    height: 38px;
+    margin-bottom: -1px;
+    pointer-events: none;
+    display: block;
+    position: relative;
+    z-index: 15;
+}
+
+.auth-sheet-wave svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Form Sheet Content Container: Sizes to content, leaving zero empty space below */
+.auth-sheet-content {
+    background: #ffffff;
+    flex: 0 0 auto;
+    padding: 0 clamp(16px, 4.5vw, 24px) clamp(16px, 2.4vh, 24px);
+    display: flex;
+    flex-direction: column;
+}
+
+#authScreen.mode-login .auth-sheet-content {
+    padding-bottom: clamp(18px, 2.8vh, 26px);
+}
+
+/* =======================================================
+   4. LOGIN VIEW PANEL & FORM
+   ======================================================= */
+#authScreen.mode-login #authViewLogin {
+    margin: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+#authScreen.mode-login .auth-header-text {
+    text-align: center;
+    margin-top: 2px;
+    margin-bottom: clamp(8px, 1.2vh, 12px);
+}
+
+#authScreen.mode-login .auth-view-title {
+    font-size: clamp(24px, 3.4vh, 27px);
+    margin-bottom: 2px;
+}
+
+#authScreen.mode-login .auth-view-sub {
+    font-size: 12.5px;
+}
+
+#authScreen.mode-login .auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(8px, 1.2vh, 11px);
+    width: 100%;
+}
+
+#authScreen.mode-login .auth-form .input-field {
+    height: clamp(42px, 5vh, 46px);
+}
+
+#authScreen.mode-login .btn-auth-submit {
+    height: clamp(44px, 5.2vh, 48px);
+    margin-top: 4px;
+}
+
+#authScreen.mode-login .auth-switch-prompt {
+    margin-top: clamp(8px, 1.3vh, 12px);
+    margin-bottom: 2px;
+}
+
+/* =======================================================
+   5. REGISTRATION VIEW PANEL & FORM (SLIDES UP OVER IMAGE)
+   ======================================================= */
+#authScreen.mode-register .auth-sheet-content {
+    padding: 0 clamp(16px, 4.5vw, 24px) clamp(16px, 2.5vh, 24px);
+}
+
+#authScreen.mode-register #authViewRegister {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+#authScreen.mode-register .auth-header-text {
+    text-align: center;
+    margin-top: 2px;
+    margin-bottom: clamp(8px, 1.4vh, 12px);
+}
+
+#authScreen.mode-register .auth-view-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(22px, 3.2vh, 25px);
+    font-weight: 800;
+    color: #1e1022;
+    line-height: 1.15;
+    margin: 0 0 2px 0;
+}
+
+#authScreen.mode-register .auth-view-title .highlight {
+    color: #cf1b66;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 800;
+}
+
+#authScreen.mode-register .auth-view-sub {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #71626f;
+    margin: 0;
+}
+
+#authScreen.mode-register .auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(6px, 1vh, 8px);
+    width: 100%;
+}
+
+#authScreen.mode-register .role-fields,
+#authScreen.mode-register .dynamic-fields {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(6px, 1vh, 8px);
+    margin: 0;
+}
+
+#authScreen.mode-register .auth-form .input-field {
+    height: clamp(38px, 4.8vh, 42px);
+    background: #ffffff;
+    border: 1.5px solid #ebdbe3;
+    border-radius: 12px;
+    padding: 0 12px;
+    gap: 10px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+#authScreen.mode-register .auth-form .input-field input {
+    font-size: 13px;
+}
+
+#authScreen.mode-register .auth-form .input-field input::placeholder {
+    font-size: 12px;
+}
+
+#authScreen.mode-register .auth-form .field-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+#authScreen.mode-register .toggle-pass {
+    font-size: 1.1rem;
+    padding: 2px;
+}
+
+#authScreen.mode-register .btn-auth-submit {
+    height: clamp(42px, 5.4vh, 46px);
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #d61a6b 0%, #740a3c 100%);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: clamp(4px, 0.8vh, 8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(214, 26, 107, 0.38);
+}
+
+#authScreen.mode-register .auth-switch-prompt {
+    text-align: center;
+    font-size: 12.5px;
+    color: #71626f;
+    margin-top: clamp(6px, 1.2vh, 10px);
+    margin-bottom: clamp(6px, 1vh, 10px);
+    font-weight: 500;
+}
+
+/* 4. Auth View Panels & Titles */
+.auth-view-panel {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-view-panel.hidden {
+    display: none !important;
+}
+
+.auth-header-text {
+    text-align: center;
+    margin-bottom: clamp(14px, 2.2vh, 18px);
+}
+
+.auth-view-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(24px, 3.6vh, 28px);
+    font-weight: 800;
+    color: #1e1022;
+    line-height: 1.15;
+    margin: 0 0 3px 0;
+    letter-spacing: -0.3px;
+}
+
+.auth-view-title .highlight {
+    color: #cf1b66;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 800;
+}
+
+.auth-view-sub {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #71626f;
+    margin: 0;
+}
+
+/* 5. Inputs (Matching Pill/Rounded Rectangles in Mockup) */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(9px, 1.4vh, 12px);
+    width: 100%;
+}
+
+.auth-form .input-field {
+    background: #ffffff;
+    border: 1.5px solid #ebdbe3;
+    border-radius: 14px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: clamp(44px, 5.4vh, 48px);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+}
+
+.auth-form .input-field:focus-within {
+    border-color: #cf1b66;
+    box-shadow: 0 0 0 3px rgba(207, 27, 102, 0.12);
+}
+
+.auth-form .field-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.auth-form .field-icon svg {
+    color: #8c7b86;
+    stroke-width: 1.8;
+    width: 18px;
+    height: 18px;
+    transition: color 0.2s ease;
+}
+
+.auth-form .input-field:focus-within .field-icon svg {
+    color: #cf1b66;
+}
+
+.auth-form .input-field input {
+    flex: 1;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #2b1129;
+    font-size: 14px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 500;
+}
+
+.auth-form .input-field input::placeholder {
+    color: #8c7b86;
+    font-weight: 450;
+    font-size: 13.5px;
+}
+
+.toggle-pass {
+    background: transparent;
+    border: none;
+    color: #8c7b86;
+    font-size: 1.25rem;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease;
+}
+
+.toggle-pass:hover {
+    color: #cf1b66;
+}
+
+/* 6. Primary Action Submit Button (Gradient Pill with Arrow) */
+.btn-auth-submit {
+    width: 100%;
+    height: clamp(46px, 5.8vh, 50px);
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #d61a6b 0%, #740a3c 100%);
+    color: #ffffff;
+    font-size: 15.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(214, 26, 107, 0.38);
+    transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease, opacity 0.2s ease;
+    margin-top: 4px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-auth-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(184, 23, 93, 0.42);
+    opacity: 0.96;
+}
+
+.btn-auth-submit:active {
+    transform: scale(0.98);
+}
+
+.btn-auth-submit.loading {
+    pointer-events: none;
+    opacity: 0.8;
+    position: relative;
+}
+
+.btn-auth-submit.loading span,
+.btn-auth-submit.loading svg {
+    visibility: hidden;
+}
+
+.btn-auth-submit.loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2.5px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* 7. Bottom Switch Prompt */
+.auth-switch-prompt {
+    text-align: center;
+    font-size: 13px;
+    color: #71626f;
+    margin-top: clamp(10px, 1.8vh, 14px);
+    font-weight: 500;
+}
+
+.auth-switch-prompt .switch-link {
+    color: #b8155d;
+    font-weight: 700;
+    text-decoration: none;
+    margin-left: 3px;
+    transition: opacity 0.2s ease;
+}
+
+.auth-switch-prompt .switch-link:hover {
+    text-decoration: underline;
+}
+
+/* 8. Role Specific Dynamic Fields */
+.role-fields {
+    margin-top: 0;
+}
+
+.dynamic-fields {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(9px, 1.4vh, 12px);
+}
+
+.dynamic-fields.hidden {
+    display: none !important;
+}
+
+/* 9. Validation and Password Meter Support */
+.field-validation-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #10B981;
+    font-size: 1.15rem;
+    opacity: 0;
+    transform: scale(0.4);
+    transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+    flex-shrink: 0;
+}
+
+.field-validation-icon:not(.visible) {
+    display: none !important;
+}
+
+.field-validation-icon.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.pass-meter-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 4px;
+    margin-top: -3px;
+    margin-bottom: 2px;
+}
+
+.pass-meter-wrap.hidden { display: none !important; }
+
+.pass-meter-bars {
+    display: flex;
+    gap: 4px;
+    flex: 1;
+}
+
+.pass-meter-bars .bar {
+    height: 3.5px;
+    flex: 1;
+    border-radius: 2px;
+    background: #E2E8F0;
+    transition: background 0.3s ease;
+}
+
+.pass-meter-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #71626f;
+    transition: color 0.2s ease;
+}
+
+.pass-meter-weak .bar-1 { background: #EF4444; }
+.pass-meter-weak .pass-meter-label { color: #EF4444; }
+.pass-meter-fair .bar-1, .pass-meter-fair .bar-2 { background: #F59E0B; }
+.pass-meter-fair .pass-meter-label { color: #F59E0B; }
+.pass-meter-strong .bar-1, .pass-meter-strong .bar-2, .pass-meter-strong .bar-3 { background: #10B981; }
+.pass-meter-strong .pass-meter-label { color: #10B981; }
+
+.pass-match-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.74rem;
+    font-weight: 500;
+    padding: 0 4px;
+    margin-top: -3px;
+    margin-bottom: 2px;
+    transition: all 0.2s ease;
+}
+
+.pass-match-wrap.hidden { display: none !important; }
+.pass-match-wrap.matched { color: #10B981; }
+.pass-match-wrap.mismatched { color: #EF4444; }
+
+/* 10. Message Alert Box */
+.message-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.message-box.hidden { display: none !important; }
+.message-box.error { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; }
+.message-box.success { background: #F0FDF4; border: 1px solid #BBF7D0; color: #166534; }
+.message-box i { font-size: 1.2rem; flex-shrink: 0; }
+
+.auth-screen-wave svg {
+    width: 100%;
+    height: 100%;
+}
+
+.dynamic-wave-path {
+    fill: var(--role-bg);
+    opacity: 0.75;
+    transition: fill 0.3s ease;
+}
+
+/* =======================================================
+   ROLE THEMATIC BOTTOM ILLUSTRATIONS (Centered Below Form)
+   Directly matching media_1793454370577_cbafa7ec.png
+   ======================================================= */
+.auth-bottom-illustration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 72px;
+    margin-top: auto;
+    margin-bottom: 2px;
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+    color: var(--role-color);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.auth-bottom-illustration svg {
+    height: 68px;
+    width: auto;
+    max-width: 130px;
+    color: var(--role-color);
+    opacity: 0.92;
+    filter: drop-shadow(0 2px 8px var(--role-glow));
+    transition: all 0.3s ease;
+    animation: illustrationFloat 4s ease-in-out infinite;
+}
+
+@keyframes illustrationFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+/* =======================================================
+   INTERACTIVE SCREEN TRANSITIONS & RIPPLE EFFECT
+   ======================================================= */
+.ripple-effect {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.45);
+    transform: scale(0);
+    animation: rippleAnim 0.6s linear;
+    pointer-events: none;
+}
+
+@keyframes rippleAnim {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+.screen-slide-right {
+    animation: screenSlideRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.screen-slide-left {
+    animation: screenSlideLeft 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes screenSlideRight {
+    from { opacity: 0; transform: translateX(24px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes screenSlideLeft {
+    from { opacity: 0; transform: translateX(-24px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Staggered Form Fields Appearance */
+.auth-form.form-stagger > * {
+    animation: fieldEnter 0.24s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.auth-form.form-stagger > *:nth-child(1) { animation-delay: 0.02s; }
+.auth-form.form-stagger > *:nth-child(2) { animation-delay: 0.05s; }
+.auth-form.form-stagger > *:nth-child(3) { animation-delay: 0.08s; }
+.auth-form.form-stagger > *:nth-child(4) { animation-delay: 0.11s; }
+.auth-form.form-stagger > *:nth-child(5) { animation-delay: 0.14s; }
+.auth-form.form-stagger > *:nth-child(6) { animation-delay: 0.17s; }
+
+@keyframes fieldEnter {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =======================================================
+   RESPONSIVE DESIGN
+   ======================================================= */
+@media (max-width: 380px) {
+    .screen-view {
+        padding: 20px 16px 28px;
+    }
+
+    .brand-hero-title {
+        font-size: 1.5rem;
+    }
+
+    .role-card {
+        padding: 10px 12px;
+        gap: 10px;
+    }
+
+    .role-card-avatar {
+        width: 38px;
+        height: 38px;
+    }
+
+    .role-card-title {
+        font-size: 0.9rem;
+    }
+
+    .auth-hero-title {
+        font-size: 1.3rem;
+    }
+}
+
+/* Shake Animation when continue is pressed without role selection */
+@keyframes shakeRoleGrid {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+}
+.shake-attention {
+    animation: shakeRoleGrid 0.45s ease-in-out;
+}
+
+/* =======================================================
+   PWA INSTALL FLOATING BANNER & MOBILE DOWNLOAD PROMPT
+   ======================================================= */
+.pwa-install-banner {
+    position: fixed;
+    bottom: 20px;
+    left: 16px;
+    right: 16px;
+    max-width: 420px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #4d0728 0%, #7c0e44 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 18px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 16px 36px rgba(124, 14, 68, 0.35), 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 99999;
+    animation: pwaSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pwa-install-banner.hidden {
+    display: none !important;
+}
+
+@keyframes pwaSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.pwa-banner-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+}
+
+.pwa-app-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    flex-shrink: 0;
+    object-fit: cover;
+    background: #ffffff;
+    padding: 2px;
+}
+
+.pwa-banner-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.pwa-banner-text strong {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+}
+
+.pwa-banner-text span {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.25;
+    margin-top: 2px;
+}
+
+.pwa-banner-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.btn-pwa-install {
+    background: #ffffff;
+    color: #7c0e44;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.btn-pwa-install:hover {
+    transform: scale(1.05);
+    background: #fff0f5;
+}
+
+.btn-pwa-install:active {
+    transform: scale(0.95);
+}
+
+.btn-pwa-dismiss {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.15s ease;
+}
+
+.btn-pwa-dismiss:hover {
+    color: #ffffff;
+}
+
+/* Header Install Button Pill (in top bar of role selection) */
+.btn-pwa-header-download {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(124, 14, 68, 0.2);
+    color: #7c0e44;
+    border-radius: 20px;
+    padding: 6px 13px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 50;
+    box-shadow: 0 4px 12px rgba(124, 14, 68, 0.12);
+    transition: all 0.2s ease;
+}
+
+.btn-pwa-header-download:hover {
+    background: #7c0e44;
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(124, 14, 68, 0.28);
+    transform: translateY(-1px);
+}
+
+.btn-pwa-header-download.hidden {
+    display: none !important;
+}
+
+@media (max-width: 480px) {
+    .btn-pwa-header-download {
+        top: 14px;
+        right: 14px;
+        padding: 5px 10px;
+        font-size: 11px;
+    }
+}
+
+/* PWA Guidance Overlay & Bottom Sheet Modal */
+.pwa-guidance-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(6px);
+    z-index: 100000;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.pwa-guidance-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.pwa-guidance-sheet {
+    background: #ffffff;
+    width: 100%;
+    max-width: 480px;
+    border-radius: 24px 24px 0 0;
+    padding: 16px 22px 28px;
+    box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.2);
+    transform: translateY(100%);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pwa-guidance-overlay.active .pwa-guidance-sheet {
+    transform: translateY(0);
+}
+
+.pwa-sheet-handle {
+    width: 38px;
+    height: 4px;
+    background: #e2e8f0;
+    border-radius: 2px;
+    margin: 0 auto 14px;
+}
+
+.pwa-sheet-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    position: relative;
+}
+
+.pwa-sheet-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(124, 14, 68, 0.2);
+}
+
+.pwa-sheet-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #4d0728;
+    margin: 0;
+}
+
+.pwa-sheet-sub {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin: 2px 0 0 0;
+    line-height: 1.35;
+}
+
+.pwa-sheet-close {
+    background: transparent;
+    border: none;
+    font-size: 1.8rem;
+    color: #94a3b8;
+    cursor: pointer;
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    line-height: 1;
+}
+
+.pwa-steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.pwa-step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #fdf5f8;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(124, 14, 68, 0.08);
+}
+
+.pwa-step-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #7c0e44;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.pwa-step-desc {
+    flex: 1;
+    font-size: 0.84rem;
+    color: #334155;
+    line-height: 1.4;
+}
+
+.pwa-step-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #0f172a;
+    margin-top: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.btn-pwa-got-it {
+    width: 100%;
+    background: linear-gradient(90deg, #7c0e44 0%, #4d0728 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(124, 14, 68, 0.3);
+    transition: transform 0.18s ease;
+}
+
+.btn-pwa-got-it:active {
+    transform: scale(0.98);
+}
